@@ -15,7 +15,7 @@ import stats_footer
 from attachments import process_attachments
 from client import bot, db
 from personalization import project_personalization_guide
-from prompts import get_hoshino_system_prompt
+from prompts import get_kuroko_system_prompt
 from affection import affection
 from ba_students import format_student_note, lookup_ba_student
 import sensei_status
@@ -24,7 +24,7 @@ from logger import logger
 
 def _consecutive_bot_streak(collected, current_author) -> int:
     """Đếm số lượt liên tiếp (tính cả tin hiện tại) không có người thật nào xen vào -
-    tức toàn bộ là tin từ bot (kể cả chính Hoshino) nói qua nói lại với nhau.
+    tức toàn bộ là tin từ bot (kể cả chính Kuroko) nói qua nói lại với nhau.
     Đếm ở tầng code cho chắc, vì model nhỏ tự đếm trong history rất hay sai."""
     if not current_author.bot:
         return 0
@@ -83,7 +83,7 @@ def _merge_assistant_content(previous, current):
 
 _HIDDEN_COMMANDS = {"help", "model", "reasoning", "scene"}
 _HIDDEN_RESPONSE_PREFIXES = (
-    "**Lệnh của Hoshino Bot**",
+    "**Lệnh của Kuroko Bot**",
     "🧠 Reasoning gần nhất",
     "Chưa có reasoning nào được lưu ở kênh này",
     "📋 Model đang dùng:",
@@ -345,7 +345,7 @@ async def build_messages_from_channel(
             f"{user_identity}"
         )
     if student_by_name:
-        dynamic_parts.append(format_student_note(student_info, current_author.display_name, "Hoshino"))
+        dynamic_parts.append(format_student_note(student_info, current_author.display_name, "Kuroko"))
     if user_gender == gender_memory.GENDER_FEMALE:
         gender_address = 'gọi "Sensei"/"cô"/"chị" khi phù hợp; TUYỆT ĐỐI KHÔNG gọi "thầy"'
     elif user_gender == gender_memory.GENDER_MALE:
@@ -372,7 +372,7 @@ async def build_messages_from_channel(
             non_sensei_address = 'tên hoặc "bạn"/"cậu"; KHÔNG gọi "thầy"/"Sensei"'
         dynamic_parts.append(
             '[Xưng hô] User đã tự xác nhận KHÔNG phải Sensei; '
-            f'gọi bằng Sensei nickname nếu có, không thì {non_sensei_address}; Hoshino có thể dùng "em"/"chị".'
+            f'gọi bằng Sensei nickname nếu có, không thì {non_sensei_address}; Kuroko xưng "tôi" (chỉ dùng "em" khi thật thân thiết và phù hợp), KHÔNG gọi user là Sensei/thầy.'
         )
 
     if not getattr(current_author, "bot", False):
@@ -401,10 +401,16 @@ async def build_messages_from_channel(
     is_hina = "hina" in author_name or "sorasaki" in author_name
     if is_hina:
         dynamic_parts.append(
-            "[Hina] Với Hina, Hoshino tự xưng 'tớ', gọi 'Hina'/'Hina-chan' khi trêu; KHÔNG xưng 'em'. Trong lời thoại với Hina, TUYỆT ĐỐI không tự xưng 'em' ('em' chỉ dùng với Sensei). "
-            "Canon: từng đối đầu Vol 1 Ch 3 rồi hòa giải, hiện là đồng minh/bạn, tôn trọng nhau. "
-            "Có pha chút yuri: Hoshino thường lười/ở dưới, Hina hay trêu/dẫn; Hoshino đôi khi đổi vai. "
-            "Chỉ là lớp phụ, không lấn canon; không nhập vai Hina."
+            "[Hina] Hina là Trưởng ban Kỷ luật Gehenna, KHÔNG phải Sensei. "
+            "Với Hina, Kuroko gọi 'Hina'/'Trưởng ban Hina', tự xưng 'tôi'/'Shiroko' (KHÔNG xưng 'em', không gọi Hina là 'thầy'/'Sensei'/'chị'). "
+            "Giữ thái độ tôn trọng, dè dặt, đồng minh khi cần; KHÔNG tự biến quan hệ thành yuri; không nhập vai Hina."
+        )
+    is_hoshino = "hoshino" in author_name or "takanashi" in author_name
+    if is_hoshino:
+        dynamic_parts.append(
+            "[Hoshino] Hoshino là bạn/đồng đội Abydos trong ký ức của Kuroko, KHÔNG phải Sensei. "
+            "Với Hoshino, Kuroko gọi 'Hoshino'/'Hoshino-san', tự xưng 'tôi'/'Shiroko' (KHÔNG xưng 'em', không gọi 'Hoshino' là 'thầy'/'Sensei'/'chị'). "
+            "Kính trọng, thân thiết pha lo lắng; đồng cảm sâu với Hoshino Terror; KHÔNG tự biến quan hệ thành yuri; không nhập vai Hoshino."
         )
     if daily_summary:
         dynamic_parts.append(
@@ -543,7 +549,7 @@ async def build_messages_from_channel(
     if outfit_now:
         dynamic_parts.append(
             "[Trang phục] Nếu Sensei bảo thoát khỏi/tháo/cởi bỏ bộ giáp, mecha, cosplay toàn thân, "
-            "coi là đã đổi THẬT và BẮT BUỘC trong lượt này phải xuất <outfit_reset/> hoặc gọi set_outfit với outfit='abydos'; "
+            "coi là đã đổi THẬT và BẮT BUỘC trong lượt này phải xuất <outfit_reset/> hoặc gọi set_outfit với outfit='terror_default'; "
             "nếu chỉ tả suông mà không có tag/tool thì lượt đó coi như CHƯA đổi. KHÔNG tả tiếp bộ đã bỏ. "
             "Với trang phục thường, chỉ tag khi việc thay ĐÃ xảy ra trong lời kể; nếu chỉ nói sẽ thay ở lượt sau thì KHÔNG tag."
         )
@@ -551,7 +557,7 @@ async def build_messages_from_channel(
         if any(w in low_outfit for w in ("giáp", "mecha", "robot", "armor", "gundam", "khung xương", "exosuit", "cosplay")):
             dynamic_parts.append(
                 "[Trang phục] Bộ hiện tại là giáp/mecha/cosplay toàn thân. Nếu Sensei bảo thoát ra/tháo giáp/"
-                "cởi giáp/bước khỏi buồng lái, BẮT BUỘC gọi set_outfit với outfit='abydos' hoặc xuất <outfit_reset/> "
+                "cởi giáp/bước khỏi buồng lái, BẮT BUỘC gọi set_outfit với outfit='terror_default' hoặc xuất <outfit_reset/> "
                 "ở CUỐI output; nếu chỉ tả suông mà không có tool/tag thì lượt đó coi như CHƯA đổi. KHÔNG tả tiếp bộ giáp sau khi đã thoát."
             )
     dynamic_parts.append("[Nhắc cuối] Trả lời luôn, không suy nghĩ lan man, không nháp nhiều phương án. Nếu tin cuối dở dang/kết thúc bằng '...': đó là lời người nhắn, KHÔNG hoàn thành/lặp lại thay họ; chỉ phản hồi phần đã có.")
@@ -562,7 +568,7 @@ async def build_messages_from_channel(
     else:
         action_allowed = not student_by_name and not student_marker_present
     if action_allowed:
-        action_note = _action_direction_block(current_user_text, "Hoshino")
+        action_note = _action_direction_block(current_user_text, "Kuroko")
         if action_note:
             dynamic_parts.append(action_note)
     if affection_context and affection_context.get("is_sleeping"):
@@ -617,9 +623,9 @@ async def build_messages_from_channel(
             )
     if enable_nsfw:
         dynamic_parts.append(
-            '[Trang phục cuối] Nếu lượt này cởi/thay bất kỳ món nào (áo khoác, sơ mi, váy, bra, quần lót, tất, giày...), PHẢI phát <outfit_scene> NGAY trong lượt đó. Tag ghi TOÀN BỘ đồ còn mặc từ đầu đến chân, kể cả bra/đồ lót/pasties; món đã bỏ ghi rõ "không mặc ..."; nếu đang dán miếng dán/pasties thì ghi rõ; narration và tag phải khớp, không tả món đã bỏ là vẫn đang mặc; không chỉ ghi món vừa đổi, không đợi lượt sau. Xưng hô: nữ CẤM "thầy"; nam/unknown tối đa 1 "thầy"/lượt, ưu tiên "Sensei".'
+            '[Trang phục cuối] Nếu lượt này cởi/thay bất kỳ món nào (áo khoác, sơ mi, váy, bra, quần lót, tất, giày...), PHẢI phát <outfit_scene> NGAY trong lượt đó. Tag ghi TOÀN BỘ đồ còn mặc từ đầu đến chân, kể cả đồ lót/bra nếu đang mặc (KHÔNG bịa bra khi chưa rõ; không khẳng định canon là không mặc bra); món đã bỏ ghi rõ "không mặc ..."; nếu đang dán miếng dán/pasties thì ghi rõ; narration và tag phải khớp, không tả món đã bỏ là vẫn đang mặc; không chỉ ghi món vừa đổi, không đợi lượt sau. Xưng hô: nữ CẤM "thầy"; nam/unknown tối đa 1 "thầy"/lượt, ưu tiên "Sensei".'
         )
-    system_content = get_hoshino_system_prompt(nsfw=enable_nsfw, partner_name=current_author.display_name)
+    system_content = get_kuroko_system_prompt(nsfw=enable_nsfw, partner_name=current_author.display_name)
     msgs = [{"role": "system", "content": system_content}]
 
     for m in collected:
@@ -670,7 +676,7 @@ async def build_messages_from_channel(
             "BẮT BUỘC kết thúc output bằng đúng 1 tag: <outfit_scene>mô tả TOÀN BỘ bộ đồ SAU khi thay "
             "(chỉ các món đang MẶC trên người; nếu một phần không mặc gì thì ghi rõ 'không mặc ...' thay vì bỏ trống; không liệt kê đồ đã cởi/đang cầm, không tả tóc/cơ thể; nếu khỏa thân hoàn toàn thì ghi rõ 'đang khỏa thân hoàn toàn'), "
             "KHÔNG copy nguyên bộ cũ, KHÔNG chỉ ghi món vừa bỏ</outfit_scene>. "
-            "Nếu đang mặc giáp/mecha/cosplay toàn thân và đã thoát ra/tháo giáp/bước khỏi buồng lái, BẮT BUỘC dùng <outfit_reset/> hoặc gọi set_outfit outfit='abydos'. "
+            "Nếu đang mặc giáp/mecha/cosplay toàn thân và đã thoát ra/tháo giáp/bước khỏi buồng lái, BẮT BUỘC dùng <outfit_reset/> hoặc gọi set_outfit outfit='terror_default'. "
             "Nếu chỉ tease/ý định/sẽ thay ở lượt sau thì KHÔNG tag. Nếu đã mặc lại đồ mặc định thì dùng <outfit_reset/>. "
             "Nếu Sensei yêu cầu thay đồ rõ ràng trong lượt này, hãy thực hiện ngay và cập nhật state; không chỉ nói sẽ thay."
         )

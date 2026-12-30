@@ -1,4 +1,4 @@
-"""Outfit presets + panel cho Hoshino."""
+"""Outfit presets + panel cho Kuroko."""
 
 import json, re, time, unicodedata, uuid
 from pathlib import Path
@@ -11,7 +11,7 @@ from logger import logger
 
 SETTING_KEY = "outfit:state"
 SCENE_SETTING_KEY = "outfit:scene_state"
-DEFAULT_KEY = "abydos"
+DEFAULT_KEY = "terror_default"
 MAX_CUSTOM, MAX_NAME, MAX_SELECT = 100, 30, 25
 LOT_LUST_REQUIRED = 4
 LOT_BOND_REQUIRED = 20
@@ -30,7 +30,7 @@ def is_nsfw_preset(key):
 GIFT_PRESETS = {
     "lingerie": {
         "name": "Lingerie",
-        "desc": "Chỉ mặc bộ lingerie đen ren: bra ren mỏng có gọng, dây vai mảnh + quần lót ren đồng bộ; không mặc sơ mi, harness, chân váy, tất, giày; chân trần. Tóc hồng dài tới đùi buộc hai phần bằng kẹp đỏ, răng nanh phải, mắt dị sắc; halo hồng.",
+        "desc": "Chỉ mặc bộ lingerie đen ren: áo ren mỏng có gọng, dây vai mảnh + quần lót ren đồng bộ; không mặc váy, tay áo, choker, găng, tất, giày; chân trần. Tóc bạc xám dài tới eo xõa tự nhiên, tai sói, mắt cyan dị sắc, kẹp chữ T cyan, halo đen teal vỡ.",
     },
 }
 
@@ -277,8 +277,8 @@ async def apply_scene_outfit_tags(text, channel_id, turn_id=None, apply=True, ui
         if body is not None:
             await set_scene_outfit(channel_id, body, turn_id=turn_id)
             continue
-        # Reset: nếu đang có scene thì đưa scene về Abydos; nếu không có scene
-        # thì đổi luôn preset đã lưu về Abydos để custom cũ (vd. mecha) không quay lại.
+        # Reset: nếu đang có scene thì đưa scene về trang phục mặc định (terror_default); nếu không có scene
+        # thì đổi luôn preset đã lưu về trang phục mặc định (terror_default) để custom cũ (vd. mecha) không quay lại.
         if get_scene_outfit(channel_id):
             await set_scene_default(channel_id, turn_id=turn_id)
         elif uid is not None:
@@ -703,7 +703,7 @@ def _ai_status_embed(stage, detail, lines=None):
     return discord.Embed(
         title="🪄 AI đang tạo outfit",
         description=text,
-        color=0xC77DFF,
+        color=0x3E8E9E,
     )
 
 
@@ -719,7 +719,7 @@ def _ai_embed(uid, draft, idea, base=None):
             + f"**Tên preset:** `{draft['name']}`\n\n"
             + f"**Mô tả:**\n{_short_desc(draft['description'], 3500)}"
         ),
-        color=0xC77DFF,
+        color=0x3E8E9E,
     )
     footer = "Chưa lưu. Kiểm tra rồi bấm Lưu & mặc / Chỉ lưu."
     if base and base.get("source") == "custom":
@@ -905,7 +905,7 @@ class AIDraftView(discord.ui.View):
             base_outfit = f"{current['label']}: {current['desc']}"
             references = await reference_catalog(self.uid, nsfw)
         err, draft = await outfit_ai.generate_draft(
-            self.idea, bot_name="Hoshino",
+            self.idea, bot_name="Kuroko",
             base_outfit=base_outfit,
             image_desc=self.image_desc,
             references=references,
@@ -1011,7 +1011,7 @@ class AIDraftModal(discord.ui.Modal, title="AI tạo preset trang phục"):
                 pass
 
         err, draft = await outfit_ai.generate_draft(
-            idea, bot_name="Hoshino",
+            idea, bot_name="Kuroko",
             base_outfit=base_outfit,
             image_desc=image_desc,
             references=references,
@@ -1125,7 +1125,7 @@ class AIDraftEditModal(discord.ui.Modal, title="Chỉnh sửa outfit draft"):
             base_outfit = f"{current['label']}: {current['desc']}"
             references = await reference_catalog(self.view.uid, nsfw)
         err, draft = await outfit_ai.generate_draft(
-            self.view.idea, bot_name="Hoshino",
+            self.view.idea, bot_name="Kuroko",
             base_outfit=base_outfit,
             image_desc=self.view.image_desc,
             references=references,
@@ -1194,7 +1194,7 @@ async def start_ai_draft(message, idea):
             pass
 
     err, draft = await outfit_ai.generate_draft(
-        idea, bot_name="Hoshino",
+        idea, bot_name="Kuroko",
         base_outfit=f"{base['label']}: {base['desc']}",
         image_desc=image_desc,
         references=await reference_catalog(uid, nsfw),
@@ -1233,7 +1233,7 @@ def _panel_embed(state, lust=0, locks=None, bond=0, channel_id=None):
         if c.get("source") == "inline":
             current_desc += "\n*Đồ tạm chưa lưu. Bấm **Lưu preset** để đặt tên.*"
         current_line = f"**Đang mặc:** {c['label']}\n{current_desc}"
-    e = discord.Embed(title="🎀 Tủ đồ của Hoshino", description=f"{current_line}\n\nChọn preset bên dưới, hoặc thêm/sửa preset tự chọn. Khi nhập thủ công, mô tả từ đầu đến chân: tóc, áo, váy/quần, tất/giày, phụ kiện, màu sắc/chất liệu và lớp lót nếu có; càng chi tiết càng tốt, không chỉ món mới. Một số preset cần Bond/Lust để mở khóa; preset đang khóa chỉ hiện tên và điều kiện.", color=0xE88BB5)
+    e = discord.Embed(title="🎀 Tủ đồ của Kuroko", description=f"{current_line}\n\nChọn preset bên dưới, hoặc thêm/sửa preset tự chọn. Khi nhập thủ công, mô tả từ đầu đến chân: tóc, áo, váy/quần, tất/giày, phụ kiện, màu sắc/chất liệu và lớp lót nếu có (KHÔNG bịa bra nếu chưa rõ); càng chi tiết càng tốt, không chỉ món mới. Một số preset cần Bond/Lust để mở khóa; preset đang khóa chỉ hiện tên và điều kiện.", color=0x3E8E9E)
     e.set_footer(text=f"Preset tự chọn: {len(state.get('custom', []))}/{MAX_CUSTOM}")
     return e
 

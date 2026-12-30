@@ -95,13 +95,13 @@ OUTFIT_TOOL_SCHEMA = {
     "type": "function",
     "function": {
         "name": "set_outfit",
-        "description": "Đổi trang phục Hoshino. 'outfit' là enum các bộ có sẵn (preset + bộ tự chọn của user, cập nhật realtime). Muốn tạo/sửa bộ tự chọn: bỏ trống 'outfit', dùng 'name' + 'description'; nếu 'name' đã có sẽ SỬA bộ đó thay vì tạo trùng. 'description' phải là TOÀN BỘ bộ đồ hiện tại sau thay đổi (phần giữ nguyên + phần mới), không chỉ phụ kiện vừa thêm. Nếu Sensei bảo thoát khỏi bộ giáp/mecha/cosplay đang mặc, BẮT BUỘC gọi tool này với outfit='abydos' nếu không còn bộ khác; không chỉ tả suông và không giữ mô tả cũ.",
+        "description": "Đổi trang phục Kuroko (Shiroko Terror). 'outfit' là enum các bộ có sẵn (preset + bộ tự chọn của user, cập nhật realtime). Muốn tạo/sửa bộ tự chọn: bỏ trống 'outfit', dùng 'name' + 'description'; nếu 'name' đã có sẽ SỬA bộ đó thay vì tạo trùng. 'description' phải là TOÀN BỘ bộ đồ hiện tại sau thay đổi (phần giữ nguyên + phần mới), không chỉ phụ kiện vừa thêm. Nếu Sensei bảo thoát khỏi bộ giáp/mecha/cosplay đang mặc, BẮT BUỘC gọi tool này với outfit='terror_default' nếu không còn bộ khác; không chỉ tả suông và không giữ mô tả cũ.",
         "parameters": {
             "type": "object",
             "properties": {
                 "outfit": {
                     "type": "string",
-                    "enum": ["abydos", "maid_classic", "maid_anime", "swimsuit", "armed", "first_year", "sleep", "tracksuit", "tempura", "cat_ears", "maid_cat"],
+                    "enum": ["terror_default", "cat_ears", "tracksuit", "sleep", "maid_anime", "maid_classic", "maid_cat", "terror_casual", "terror_masked_rider", "underwear", "nude"],
                     "description": "Bộ có sẵn để mặc (xem enum).",
                 },
                 "name": {
@@ -216,7 +216,7 @@ TOOLS_SCHEMA = [
         "type": "function",
         "function": {
             "name": "update_memory",
-            "description": "Cập nhật bộ nhớ về user. Khi đổi tên: lưu add='Sensei nickname: <tên>' hoặc 'Hoshino nickname: <tên>', xóa tên cũ ở remove trong cùng lượt. Khi user nói rõ mình là Sensei hoặc KHÔNG phải Sensei: thêm add='Sensei confirmed: true' hoặc 'Sensei confirmed: false' và luôn thêm 'Sensei confirmed:' vào remove để thay marker cũ. Khi user TỰ NÓI RÕ giới tính của mình: gọi ngay với add='Giới tính: Nam' hoặc 'Giới tính: Nữ'; nếu user nói không rõ/không muốn lưu thì remove='Giới tính:'. TUYỆT ĐỐI không suy giới tính từ tên, ngoại hình, cách viết hay lore nhân vật khác.",
+            "description": "Cập nhật bộ nhớ về user. Khi đổi tên: lưu add='Sensei nickname: <tên>' hoặc 'Kuroko nickname: <tên>', xóa tên cũ ở remove trong cùng lượt. Khi user nói rõ mình là Sensei hoặc KHÔNG phải Sensei: thêm add='Sensei confirmed: true' hoặc 'Sensei confirmed: false' và luôn thêm 'Sensei confirmed:' vào remove để thay marker cũ. Khi user TỰ NÓI RÕ giới tính của mình: gọi ngay với add='Giới tính: Nam' hoặc 'Giới tính: Nữ'; nếu user nói không rõ/không muốn lưu thì remove='Giới tính:'. TUYỆT ĐỐI không suy giới tính từ tên, ngoại hình, cách viết hay lore nhân vật khác.",
             "parameters": {
                 "type": "object",
                 "properties": {

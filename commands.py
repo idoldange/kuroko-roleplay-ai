@@ -375,7 +375,7 @@ class ModelSelectView(discord.ui.View):
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id != self.owner_id:
             await interaction.response.send_message(
-                "Uhe~... cái dropdown này của người khác mà Sensei.", ephemeral=True
+                "…Cái dropdown này của người khác mà Sensei.", ephemeral=True
             )
             return False
         return True
@@ -486,7 +486,7 @@ def _config_embed(
         ),
         inline=False,
     )
-    embed.set_footer(text="Model sẽ tự dò từ endpoint; model riêng hiện trong !hoshino model.")
+    embed.set_footer(text="Model sẽ tự dò từ endpoint; model riêng hiện trong !kuroko model.")
     return embed
 
 
@@ -667,7 +667,7 @@ class EndpointConfigView(discord.ui.View):
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id != self.owner_id:
             await interaction.response.send_message(
-                "Uhe~... bảng cấu hình này của người khác mà Sensei.", ephemeral=True
+                "…Bảng cấu hình này của người khác mà Sensei.", ephemeral=True
             )
             return False
         return True
@@ -905,7 +905,7 @@ class ConfigView(discord.ui.View):
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id != self.owner_id:
             await interaction.response.send_message(
-                "Uhe~... bảng cấu hình này của người khác mà Sensei.", ephemeral=True
+                "…Bảng cấu hình này của người khác mà Sensei.", ephemeral=True
             )
             return False
         return True
@@ -1427,7 +1427,7 @@ class NsfwConfigView(discord.ui.View):
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id != self.owner_id:
             await interaction.response.send_message(
-                "Uhe~... bảng cấu hình này của người khác mà Sensei.", ephemeral=True
+                "…Bảng cấu hình này của người khác mà Sensei.", ephemeral=True
             )
             return False
         return True
@@ -1569,7 +1569,7 @@ class IdentityView(discord.ui.View):
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id != self.owner_id:
             await interaction.response.send_message(
-                "Uhe~... identity này của người khác mà Sensei.", ephemeral=True
+                "…Identity này của người khác mà Sensei.", ephemeral=True
             )
             return False
         return True
@@ -2037,7 +2037,7 @@ class IntimacyStatsView(discord.ui.View):
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id != self.owner_id:
             await interaction.response.send_message(
-                "Uhe~ mấy số này của người khác mà...", ephemeral=True
+                "…Mấy số này của người khác mà...", ephemeral=True
             )
             return False
         return True
@@ -2158,7 +2158,7 @@ async def cmd_addchannel(message, user_text, lowered):
     if lowered in ("addchannel", "add channel"):
         perms = getattr(message.author, "guild_permissions", None)
         if not message.guild or not (perms and perms.manage_guild):
-            await message.channel.send("Uhe~... cái này cần quyền quản lý server mới bật được á Sensei.")
+            await message.channel.send("…Cái này cần quyền quản lý server mới bật được, Sensei.")
             return True
         await db.add_auto_channel(message.channel.id, message.guild.id)
         await message.channel.send(f"Đã bật auto-respond ở kênh này. Giờ em sẽ trả lời mọi tin nhắn ở đây luôn~")
@@ -2171,7 +2171,7 @@ async def cmd_removechannel(message, user_text, lowered):
     if lowered in ("removechannel", "remove channel"):
         perms = getattr(message.author, "guild_permissions", None)
         if not message.guild or not (perms and perms.manage_guild):
-            await message.channel.send("Uhe~... cái này cần quyền quản lý server mới tắt được á Sensei.")
+            await message.channel.send("…Cái này cần quyền quản lý server mới tắt được, Sensei.")
             return True
         removed = await db.remove_auto_channel(message.channel.id)
         if removed:
@@ -2188,7 +2188,7 @@ async def cmd_remember(message, user_text, lowered):
         note = user_text[len("remember "):].strip()
         if note:
             await db.append_memory(message.author.id, note)
-            await message.channel.send("Uhe~ em nhớ rồi đó nha.")
+            await message.channel.send("…Em nhớ rồi.")
         else:
             await message.channel.send("Nhớ... cái gì cơ Sensei? Chưa thấy nói gì hết á.")
         return True
@@ -2326,7 +2326,7 @@ async def cmd_speedrun(message, user_text, lowered):
     if lowered == "speedrun":
         result = await affection.toggle_speedrun(message.author.id)
         if result["state"]:
-            lines = ["Uhe~ Speedrun mode đã BẬT rồi đó nha~"]
+            lines = ["…Speedrun mode đã BẬT."]
             if result.get("bond_raised"):
                 lines.append(
                     f"Bond của Sensei đã được nâng lên mốc {int(config.SPEEDRUN_BOND_START)} "
@@ -2358,7 +2358,7 @@ async def cmd_speedrun(message, user_text, lowered):
             )
         else:
             lines = [
-                "Uhe~ Speedrun mode đã TẮT rồi đó nha~",
+                "…Speedrun mode đã TẮT.",
                 "Bond và Lust Sensei đã có vẫn giữ nguyên, không bị giảm đâu — chỉ là hết tăng nhanh thôi.",
             ]
         await message.channel.send("\n".join(lines))
@@ -2463,7 +2463,7 @@ async def cmd_promises(message, user_text, lowered):
     """Xem lời hứa (chỉ trong DM)."""
     if lowered == "promises":
         if message.guild is not None:
-            await message.channel.send("Uhe~ chuyện lời hứa chỉ xem trong DM thôi nha Sensei.")
+            await message.channel.send("…Chuyện lời hứa chỉ xem trong DM thôi, Sensei.")
             return True
         await message.channel.send(embed=await _promises_embed(message.author.id))
         return True

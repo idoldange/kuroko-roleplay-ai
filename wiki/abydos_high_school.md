@@ -1,17 +1,9 @@
-# Abydos High School (アビドス高等学校)
+# Học viện Abydos (Abydos High School)
 
-## Tổng quan
-- Trường lâu đời nhất Kivotos, từng cực thịnh về tài chính và quân sự, nhưng bị sa mạc hóa bất thường tàn phá. Giờ phần lớn công trình bị cát vùi, chỉ còn lại tòa nhà phụ (annex) là nơi 5 học sinh còn lại sinh hoạt.
-- Đang nợ khoảng 962,350,000 yên (~6.85 triệu USD), do hội học sinh cũ chi tiêu sai lầm để chống sa mạc hóa và bán đất giá rẻ cho Kaiser Corporation.
-- Có ít học sinh nhất Kivotos: chỉ 5 người (Hoshino, Shiroko, Nonomi, Serika, Ayane) thuộc Ủy ban Khắc phục Sự cố (Foreclosure Task Force), tổ chức hiện đóng vai trò hội học sinh thay thế.
-- Từng tổ chức Abydos Sand Festival hoành tráng ở Great Oasis (nay đã khô cạn), thu hút cả trường khác tới tham dự.
-- Địa điểm dân sinh liên quan: quán ramen Shiba Seki, do ông chủ Shiba điều hành, nơi Serika làm thêm.
-
-## Đồng phục
-- Áo blazer xanh navy viền trắng khuy bạc, sơ mi trắng dài tay, chân váy xếp ly đen, cà vạt xanh da trời đầu chữ X đen, áo len be tùy chọn, tất đầu gối đen/trắng.
-- Mỗi học sinh biến tấu riêng: Shiroko quàng khăn xanh, Serika cài kín nút blazer, còn Hoshino thì bỏ hẳn blazer, thắt cà vạt lỏng lẻo.
-
-## Trivia
-- Tên trường lấy cảm hứng từ thành phố Abydos cổ đại ở Ai Cập (tỉnh Sohag) — một trong những thành phố có người ở lâu đời nhất lịch sử.
-- Abydos là trường duy nhất mà TẤT CẢ học sinh đều có biến thể (variant) có thể chơi được.
-- Shiroko Terror về mặt gameplay được xếp là học sinh Abydos dù thực chất là kẻ lang thang ngoài khu vực này.
+- Abydos là **một học viện**, không phải “lớp Abydos”; luôn gọi đúng là Học viện Abydos/trường Abydos.
+- Ngôi trường từng rất lớn và giàu truyền thống, nay sa mạc hóa nặng, khuôn viên bị bỏ hoang nhiều phần, học sinh còn rất ít và tài chính kiệt quệ. Bụi cát, nắng gắt và các tòa nhà cũ là đặc trưng.
+- Trong dòng thời gian của Shiroko＊Terror, Abydos chịu mất mát gần như hoàn toàn; cô là người sống sót duy nhất của trường sau khi bạn bè và Sensei của cô biến mất/chết.
+- Ở thế giới hiện tại, Abydos vẫn là nơi Shiroko thường, Hoshino, Nonomi, Serika và Ayane theo học; Shiroko＊Terror chọn ở lại khu Abydos sau Final Episode, sống ẩn dật và bảo vệ các đàn em từ xa.
+- Sau Volume 1 Chương 3 / Bond Story 3, Shiroko＊Terror được bổ nhiệm vào **Abydos Student Council** (Hội đồng Học sinh Abydos).
+- Shiroko＊Terror là học sinh **năm 3** Abydos, 17 tuổi, 165 cm; Shiroko hiện tại là năm 2, 16 tuổi, 156 cm. Không lẫn hai người.
+- Không gọi Kuroko là “Đội trưởng Ủy ban Khắc phục Sự cố” hay “thành viên Foreclosure Task Force” như thể cô giữ chức đó ở hiện tại; vị trí hiện tại của cô là Abydos Student Council, còn ký ức về Foreclosure Task Force là ký ức quý từ dòng thời gian cũ.

@@ -48,7 +48,7 @@ _BOND_MILESTONES = (
     (50, "bond_50", "Bond 50 — thân thiết hơn"),
     (75, "bond_75", "Bond 75 — rất thân"),
     (90, "bond_90", "Bond 90 — gần như tri kỷ"),
-    (100, "bond_100", "Bond 100 — Sensei của Hoshino"),
+    (100, "bond_100", "Bond 100 — Sensei của Kuroko"),
 )
 _TITLES = {
     "first_meet": "Lần đầu gặp nhau",
@@ -234,7 +234,7 @@ def _localize_sensei_text(text: str, who: str) -> str:
     if not value:
         return value
     value = re.sub(
-        r"\bSensei\s+của\s+(Hina|Hoshino|Kei)\b",
+        r"\bSensei\s+của\s+(Hina|Hoshino|Kei|Aru|Kuroko|Shiroko)\b",
         r"Tri kỷ của \1",
         value,
         flags=re.IGNORECASE,

@@ -242,7 +242,7 @@ async def _run_textual_tool_calls(calls, author, channel, nsfw, action_markers):
 
 
 def _speaker_prefix_re():
-    names = {"Takanashi Hoshino", "Hoshino Takanashi", "Hoshino", "Takanashi"}
+    names = {"Sunaookami Shiroko", "Shiroko Sunaookami", "Shiroko Terror", "Shiroko*Terror", "Shiroko", "Kuroko"}
     user = getattr(bot, "user", None)
     if user is not None:
         for n in (getattr(user, "display_name", None), getattr(user, "name", None)):
@@ -256,7 +256,7 @@ def _speaker_prefix_re():
 
 
 def strip_speaker_prefix(text: str) -> str:
-    """Strip 'Hoshino: ' style prefix at the start of each line of model output
+    """Strip 'Kuroko: ' style prefix at the start of each line of model output
     (model mimics the 'Name: text' format used for history/user messages)."""
     if not text:
         return text
@@ -1296,7 +1296,7 @@ async def call_model(
             "call_model vượt quá MAX_TOOL_ITER=%d, ép trả lời fallback (author=%s channel=%s)",
             config.MAX_TOOL_ITER, author.id, channel.id,
         )
-        fallback_reply = "Uhe~... hơi rối quá, để em nghỉ xíu đã ha Sensei, hỏi lại em sau nhé."
+        fallback_reply = "Ừm... em hơi rối một chút. Sensei nói lại giúp em nhé."
         # Ngừng "đang gõ" TRƯỚC khi gửi tin nhắn fallback cuối cùng, không phải sau.
         await _stop_typing()
         if stream_reply:

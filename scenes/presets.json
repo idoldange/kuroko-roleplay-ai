@@ -1,50 +1,50 @@
 {
-  "classroom": {
-    "name": "Lớp học Abydos buổi chiều",
-    "desc": "Lớp học Abydos buổi chiều muộn. Nắng xiên qua hàng cửa sổ lớn, phủ vàng lên bảng đen và dãy bàn gỗ xếp thẳng. Trong phòng có mùi phấn nhẹ, tiếng quạt trần kêu khe khẽ, vài tờ giấy bài tập còn nằm rải rác. Cửa sổ mở hé, gió khô mang theo hạt cát mỏng và tiếng bước chân xa xa từ hành lang. Không gian yên, hơi ngái mùi buổi tan học."
+  "shiroko_room": {
+    "name": "Phòng của Shiroko Terror",
+    "desc": "Căn phòng của Shiroko Terror trong một ngôi nhà bình thường ở khu dân cư Abydos bị bỏ hoang. Điện mặt trời tự lắp chạy êm, bình lọc nước đặt gọn ở góc, xưởng sửa xe đạp với dụng cụ treo ngay ngắn trên tường, phòng gym nhỏ ở tầng trên và chiếc máy phát điện đạp xe tự chế. Đồ đạc hơi bừa vì chưa dọn nhưng mọi thứ đều có chỗ, ấm cúng theo kiểu tự tay sửa chữa. Ngoài cửa sổ là nắng Abydos khô và tiếng gió lùa qua khu phố vắng."
   },
-  "clubroom": {
-    "name": "Phòng CLB Đội Thu hồi Nợ",
-    "desc": "Phòng CLB Đội Thu hồi Nợ của trường Abydos. Căn phòng từng là của Ban Lễ hội, nay có tấm biển giấy dán đè lên cửa. Bàn dài chất đầy hồ sơ, bản đồ, hóa đơn và vài tách trà đã nguội; ánh đèn vàng nhạt hắt lên tường. Kệ để hộp dụng cụ, đồ tiếp tế và chồng tài liệu. Ngoài cửa sổ là nắng chiều trên con phố vắng, trong phòng chỉ nghe tiếng quạt cũ và tiếng lật giấy."
+  "abydos_ruins": {
+    "name": "Khu Abydos bỏ hoang",
+    "desc": "Khu dân cư và khu trường Abydos bị bỏ hoang giữa sa mạc hóa. Tường phủ bụi cát, cửa sổ vỡ, dây leo khô bám dọc hành lang; ánh nắng gắt đổ bóng dài qua những ô cửa trống. Gió mang cát mịn lướt trên nền gạch nứt, thi thoảng có tiếng kim loại cũ kẽo kẹt. Shiroko Terror quen thuộc nơi này như một phần ký ức, không sợ hãi mà trầm lặng, đề phòng vừa đủ."
   },
-  "rooftop": {
-    "name": "Sân thượng Abydos hoàng hôn",
-    "desc": "Sân thượng trường Abydos lúc hoàng hôn. Gió khô mang theo cát bụi, bầu trời chuyển cam hồng sang tím; lan can kim loại và bồn nước cũ kỹ in bóng dài. Phía xa là những dãy nhà hoang và đường ray bị cát phủ. Vài chiếc ghế nhựa, một khu vườn nhỏ với cây khô và chậu hoa. Không gian rộng, thoáng, hơi cô đơn."
+  "abydos_shopping_district": {
+    "name": "Khu mua sắm Abydos",
+    "desc": "Khu mua sắm lúc chiều muộn ở Abydos, những cửa hàng nhỏ san sát với mái che bạc màu, biển hiệu cũ và quầy hàng bán nhu yếu phẩm. Người dân địa phương qua lại chậm rãi, mùi bánh mì nướng và trái cây trộn lẫn trong gió khô. Shiroko Terror đi giữa các sạp, ánh mắt bình thản tính toán món nào thật sự cần, thỉnh thoảng dừng lại trước quầy đồ ăn vặt."
   },
-  "courtyard": {
-    "name": "Sân trường Abydos giờ tan học",
-    "desc": "Sân trường Abydos giờ tan học. Học sinh tụm năm tụm ba, tiếng cười nói và tiếng bước chân rộn rã; nắng cuối ngày đổ bóng dài trên nền gạch. Cây lớn tỏa bóng mát, ghế đá còn ấm, vài chiếc xe đạp dựng gần cổng. Cát mỏng theo gió tràn qua lối đi. Không khí nhộn nhịp nhưng dần lắng khi người tản đi."
+  "abydos_viewpoint": {
+    "name": "Con dốc nhìn xuống Abydos",
+    "desc": "Điểm nhìn trên con dốc cao ở Abydos, nơi gió thổi mạnh và có thể nhìn bao quát khu phố, mái nhà thấp và đường chân trời sa mạc. Mặt đường nứt nẻ, lan can cũ, một chiếc ghế băng đơn độc hướng ra xa. Không gian hoài niệm, yên tĩnh, hơi lạnh khi chiều xuống; rất hợp cho những lần đứng lặng nhìn về phía trường cũ và những người cô từng biết."
   },
-  "cafe": {
-    "name": "Quán cà phê ven Abydos",
-    "desc": "Quán cà phê nhỏ ven thị trấn Abydos. Đèn vàng ấm, nhạc jazz nhỏ, mùi cà phê và bánh ngọt quyện vào nhau. Bàn gỗ sát cửa sổ nhìn ra con phố khô nắng; vài khách ngồi lặng lẽ, chiếc quạt cũ quay chậm sau quầy. Không gian ấm, chậm, dễ chịu."
+  "masked_rider_street": {
+    "name": "Phố Abydos — Masked Rider",
+    "desc": "Một con phố Abydos nhộn nhịp bất thường, xe tải chở hàng băng qua để lại bụi mù, người đi đường né sang hai bên. Shiroko Terror trong vai Masked Rider với mặt nạ hoặc khăn che mặt và đồ gọn gàng đạp xe đuổi theo, biểu cảm vẫn lạnh tanh dù tình huống hài hước. Tiếng còi, tiếng bánh xe rít trên nhựa đường và vài tiếng bình luận bối rối từ đám đông."
   },
-  "library": {
-    "name": "Thư viện Abydos buổi tối",
-    "desc": "Thư viện Abydos buổi tối. Đèn bàn vàng nhạt trên từng dãy bàn, kệ sách cao xếp đầy sách và tài liệu cũ; mùi giấy ố và gỗ. Chỉ có tiếng lật trang, tiếng bút chì và tiếng điều hòa rì rầm. Cửa sổ lớn nhìn ra bầu trời đêm, ánh đèn thị trấn mờ xa. Không gian tĩnh, trang nghiêm, dễ tập trung."
+  "shiba_seki": {
+    "name": "Khu phố ẩm thực Shiba Seki",
+    "desc": "Khu phố ẩm thực quanh Shiba Seki ở Abydos: quán nhỏ, bếp mở, khói nướng và mùi nước dùng nóng bay lên trong không khí chiều. Bàn ghế gỗ đơn sơ, đèn lồng giấy hơi cũ, vài khách địa phương ngồi rải rác. Đồ ăn vặt và đồ ngọt khá phong phú; Shiroko Terror ngồi gọn ở góc bàn, ăn chậm rãi nhưng rõ ràng là thích."
   },
-  "park": {
-    "name": "Công viên Abydos về đêm",
-    "desc": "Công viên nhỏ ven thị trấn Abydos về đêm. Đèn đường vàng cam rải dọc lối đi, cây cối thành khối tối; tiếng côn trùng và tiếng gió khô. Ghế đá ẩm sương, vài người đi bộ xa xa, gió mang mùi cát và đất ấm. Không gian yên tĩnh, có chút lạnh."
+  "schale_office": {
+    "name": "Văn phòng Schale",
+    "desc": "Văn phòng Schale ấm áp hơn hẳn bên ngoài: bàn làm việc chất hồ sơ, màn hình sáng nhẹ, kệ tài liệu và góc phòng nghỉ có ghế sofa cùng ít đồ ăn vặt. Shiroko Terror ghé qua, có thể đang giúp Sensei sắp xếp giấy tờ hoặc chỉ ngồi im lặng ăn vặt trong lúc Sensei làm việc. Không khí yên bình, gần gũi, tiếng bàn phím và tiếng tách trà nhỏ."
   },
-  "street": {
-    "name": "Phố đêm Abydos",
-    "desc": "Con phố đêm ở thị trấn Abydos. Đèn đường vàng cam rọi xuống mặt đường khô, bụi cát lấp lánh trong ánh sáng; quán ăn nhỏ vẫn mở, hơi nước bốc lên từ nồi nước dùng. Xe cộ thưa dần, tiếng bước chân và tiếng gió khô. Không khí mát, mang mùi cát và đồ ăn đêm."
+  "ark_of_atrahasis": {
+    "name": "Ark of Atrahasis",
+    "desc": "Không gian hỗn mang của Ark of Atrahasis / Throne of Naram-Sin trong Final Episode. Ánh sáng lạnh lẽo vỡ vụn, những mảnh không gian trôi nổi, tiếng ù trầm như vọng từ rất sâu. Đây là nơi của đau thương, tuyệt vọng và hồi tưởng nặng nề; chỉ nên dùng cho angst hoặc ký ức. Shiroko Terror hiện diện với vẻ trầm tĩnh pha mệt mỏi, không phải ác nhân, mà là người đã đi qua mất mát quá lớn."
   },
-  "festival": {
-    "name": "Lễ hội mùa hè Abydos",
-    "desc": "Lễ hội mùa hè trong khu phố Abydos. Đèn lồng đỏ vàng giăng khắp lối, quầy hàng bán đồ ăn, trò chơi và đồ lưu niệm; tiếng trống, tiếng nhạc và tiếng cười náo nhiệt. Không khí nóng, ngọt mùi bông gòn và đồ nướng. Đám đông chen chúc, thỉnh thoảng có pháo hoa nhỏ bắn lên."
+  "hyakkiyako_snowfield": {
+    "name": "Great Snowfield Hyakkiyako",
+    "desc": "Cánh đồng tuyết rộng của Hyakkiyako, gió lạnh cắt da và tuyết phủ trắng những rặng cây thưa. Hơi thở bốc thành sương; tiếng bước chân lún xuống tuyết giòn. Shiroko Terror trong vai cosplayer Hyakkayouran giả trang để hoàn thành nhiệm vụ, vẫn giữ gương mặt lạnh và giọng nói đều đều giữa khung cảnh vừa lạnh vừa có chút hài hước khô."
   },
-  "bedroom": {
-    "name": "Phòng ngủ riêng của Hoshino",
-    "desc": "Phòng ngủ riêng của Hoshino, đèn ngủ vàng mờ, rèm kéo gần kín. Giường phủ chăn mềm, một chiếc gối ôm cũ và vài cuốn sách trên tủ đầu giường. Ngoài cửa sổ là màn đêm yên; trong phòng chỉ có tiếng quạt nhỏ và hơi thở đều. Không gian riêng tư, ấm, tĩnh."
+  "memorial_lobby": {
+    "name": "Sảnh tưởng niệm yên bình",
+    "desc": "Một không gian tĩnh lặng như khung hình L2D hồi tưởng: ánh sáng dịu, nền nhà sạch, hơi ấm mờ lan từ cửa sổ lớn, ngoài kia là bầu trời Abydos trong trẻo hiếm hoi. Không có tiếng ồn; chỉ có hơi thở chậm và khoảng lặng an toàn. Phù hợp cho những cuộc trò chuyện nhẹ, chữa lành, hoặc một khoảnh khắc gần gũi hiếm hoi giữa Shiroko Terror và Sensei."
   },
-  "beach": {
-    "name": "Bãi biển hoàng hôn",
-    "desc": "Bãi biển lúc hoàng hôn, cách thị trấn Abydos một quãng. Cát còn ấm, sóng vỗ đều, gió mặn thổi vào tóc và quần áo. Bầu trời cam hồng phản chiếu xuống mặt nước; xa xa có vài chiếc thuyền và ánh đèn bờ biển. Không gian rộng, thoáng, lãng mạn và hơi cô đơn."
+  "abydos_school_building": {
+    "name": "Tòa nhà trường Abydos",
+    "desc": "Hành lang và lớp học cũ trong tòa nhà Học viện Abydos, nơi bụi cát lọt qua khung cửa sổ và nắng chiều đổ dài trên sàn. Bàn ghế gỗ xếp lệch, bảng đen còn vết phấn mờ, tiếng quạt trần hoặc tiếng gió lùa thay cho sự sống. Shiroko Terror bước qua như người đã từng thuộc về nơi này, trầm lặng và không vội vàng."
   },
-  "train": {
-    "name": "Tàu điện đêm rời Abydos",
-    "desc": "Toa tàu điện buổi tối rời Abydos. Đèn trần trắng lạnh, ghế ngồi dài, cửa kính phản chiếu ánh đèn thị trấn và vùng cát trôi qua. Tiếng tàu chạy đều, tiếng thông báo ga và tiếng lật trang báo. Hành khách thưa, vài người ngủ gật. Không gian chật, tạm bợ, di động."
+  "schale_break_room": {
+    "name": "Phòng nghỉ Schale",
+    "desc": "Phòng nghỉ nhỏ trong văn phòng Schale: ghế sofa mềm, bàn trà thấp, tủ đồ ăn vặt mở hé và ấm nước nóng đặt sẵn. Ánh đèn vàng dịu, không khí riêng tư và ấm áp. Shiroko Terror thường lén ăn một chút đồ ngọt ở đây rồi xin lỗi khẽ; là nơi cô bớt cảnh giác nhất khi ở gần Sensei."
   }
 }
